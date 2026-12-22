@@ -10,6 +10,11 @@
 </head>
 <body>
 
+<main>
+
+<div class="show">
+<div class="stage">
+
 <header class="hero">
   <canvas id="hanabi" aria-hidden="true"></canvas>
   <h1><span>暮らしの道具と、</span><span>小さな遊びを</span><span>作っています。</span></h1>
@@ -22,64 +27,80 @@
   <p class="hint">花火は指で揺れます。揺らしすぎると落ちます。</p>
 </header>
 
-<main>
-
-<section class="kakeibo" id="kakeibo">
-  <div class="words">
-    <h2><span>わが家の</span><span>家計簿</span></h2>
-    <p class="lead">レシートの品目ごとに記録して、夫婦のスマホとパソコンで同じ数字を見る家計簿です。</p>
-    <p>自分たちの家計簿がほしくて作り始め、今も夫婦で使っています。いちばん使ってほしいアプリです。</p>
-    <p class="actions">
-      <a class="main" href="https://apps.apple.com/jp/app/id6843184298" target="_blank" rel="noopener">App Storeで見る</a>
-      <a href="https://mizbas.github.io/sora-tools/kakeibo-demo.html" target="_blank" rel="noopener">ブラウザで試す</a>
-      <button type="button" data-open="d-kakeibo">作った理由と中身</button>
-    </p>
+<section class="kakeibo" id="kakeibo" data-step="0">
+  <div class="panels">
+    <div class="panel">
+      <h2><span>わが家の</span><span>家計簿</span></h2>
+      <p class="lead">レシートの品目ごとに記録して、夫婦のスマホとパソコンで同じ数字を見る。</p>
+      <p>自分たちがほしくて作り、今も夫婦で使っています。いちばん使ってほしいアプリです。</p>
+    </div>
+    <div class="panel">
+      <h3><span>あと、</span><span>いくら</span><span>使えるか</span></h3>
+      <p class="lead">今月の残り日数と、1日あたりに使える金額をホームに出します。</p>
+    </div>
+    <div class="panel">
+      <h3><span>何が</span><span>多かった</span><span>のか</span></h3>
+      <p class="lead">食費の中身まで、品目と店ごとに分かります。</p>
+    </div>
+    <div class="panel">
+      <h3><span>どの店が</span><span>安いか</span></h3>
+      <p class="lead">レシートを入れていくだけで、底値帳がたまります。</p>
+    </div>
   </div>
-  <div class="screens">
-    <img src="img/kakeibo-food.jpg" width="585" height="996" alt="食費の内訳を品目と店ごとに見る画面" loading="lazy">
-    <img src="img/kakeibo-home.jpg" width="585" height="996" alt="今月の支出と、1日あたりに使える金額を出すホーム画面" loading="lazy">
-    <img src="img/kakeibo-sokone.jpg" width="585" height="996" alt="どの店がいちばん安いかを見る底値帳の画面" loading="lazy">
+  <p class="actions">
+    <a class="main" href="https://apps.apple.com/jp/app/id6843184298" target="_blank" rel="noopener">App Storeで見る</a>
+    <a href="https://mizbas.github.io/sora-tools/kakeibo-demo.html" target="_blank" rel="noopener">ブラウザで試す</a>
+    <button type="button" data-open="d-kakeibo">くわしく</button>
+  </p>
+  <div class="deck">
+    <img src="img/kakeibo-home.jpg" width="585" height="996" alt="今月の支出と、1日あたりに使える金額を出すホーム画面">
+    <img src="img/kakeibo-food.jpg" width="585" height="996" alt="食費の内訳を品目と店ごとに見る画面">
+    <img src="img/kakeibo-sokone.jpg" width="585" height="996" alt="どの店がいちばん安いかを見る底値帳の画面">
   </div>
-  <dl class="points">
-    <div><dt>あと、いくら使えるか</dt><dd>今月の残り日数と、1日あたりに使える金額をホームに出します。</dd></div>
-    <div><dt>何が多かったのか</dt><dd>食費の中身まで、品目と店ごとに分かります。</dd></div>
-    <div><dt>どの店が安いか</dt><dd>レシートを入れていくだけで、底値帳がたまります。</dd></div>
-  </dl>
 </section>
 
-<div class="pair">
-  <section class="iryouhi" id="iryouhi">
-    <h2>医療費ノート</h2>
+</div>
+</div>
+
+<section class="iryouhi" id="iryouhi">
+  <div class="phones">
+    <img src="img/iryouhi-3.jpg" width="611" height="1300" alt="国税庁のフォームに書き出す内容を確認する画面" loading="lazy">
+    <img src="img/iryouhi-2.jpg" width="611" height="1300" alt="1年分の医療費と、控除の対象になる見込み額を出す画面" loading="lazy">
+  </div>
+  <div class="words">
+    <h2><span>医療費</span><span>ノート</span></h2>
     <p class="lead">病院で払ったら記録。確定申告の時期に、国税庁の集計フォームをそのまま書き出します。</p>
     <p class="state">iPhoneアプリ、App Storeに申請中</p>
     <p class="actions"><button type="button" data-open="d-iryouhi">作った理由と中身</button></p>
-    <img src="img/iryouhi-2.jpg" width="611" height="1300" alt="1年分の医療費と、控除の対象になる見込み額を出す画面" loading="lazy">
-  </section>
+  </div>
+</section>
 
-  <section class="kataban" id="kataban">
+<section class="kataban" id="kataban">
+  <div class="words">
     <h2><span>あれなんだっけ</span><span>ノート</span></h2>
     <p class="lead">電球やカーテンを買いに行く直前に、何を確認すればいいかが分かるアプリです。</p>
     <p class="state">iPhoneアプリ、提出準備中</p>
     <p class="actions"><button type="button" data-open="d-kataban">作った理由と中身</button></p>
-    <div class="plate">
-      <fieldset>
-        <legend>何を買い替えますか</legend>
-        <label><input type="radio" name="item" value="light" checked>照明</label>
-        <label><input type="radio" name="item" value="curtain">カーテン</label>
-      </fieldset>
-      <dl data-item="light">
-        <div><dt>口金・取り付け</dt><dd>電球の根元か、天井との接続部分</dd></div>
-        <div><dt>明るさ</dt><dd>パッケージの「◯畳用」かルーメン</dd></div>
-        <div><dt>カバーの外し方</dt><dd>外した状態を撮っておくと次が楽</dd></div>
-      </dl>
-      <dl data-item="curtain" hidden>
-        <div><dt>丈</dt><dd>レールのランナーの下端から測る</dd></div>
-        <div><dt>レールの長さ</dt><dd>端から端まで。買う幅はこれより少し広く取る</dd></div>
-        <div><dt>フック</dt><dd>レールが見えるならAフック、隠すならBフック</dd></div>
-      </dl>
-    </div>
-  </section>
-</div>
+  </div>
+  <div class="plate">
+    <i></i><i></i><i></i><i></i>
+    <fieldset>
+      <legend>何を買い替えますか</legend>
+      <label><input type="radio" name="item" value="light" checked>照明</label>
+      <label><input type="radio" name="item" value="curtain">カーテン</label>
+    </fieldset>
+    <dl data-item="light">
+      <div class="big"><dt>口金</dt><dd>E26</dd></div>
+      <div><dt>明るさ</dt><dd>パッケージの「◯畳用」かルーメン</dd></div>
+      <div><dt>カバーの外し方</dt><dd>外した状態を撮っておくと次が楽</dd></div>
+    </dl>
+    <dl data-item="curtain" hidden>
+      <div class="big"><dt>フック</dt><dd>Aフック</dd></div>
+      <div><dt>丈</dt><dd>レールのランナーの下端から測る</dd></div>
+      <div><dt>レールの長さ</dt><dd>端から端まで。買う幅はこれより少し広く取る</dd></div>
+    </dl>
+  </div>
+</section>
 
 <section class="tools" id="tools">
   <div>
@@ -163,7 +184,7 @@
   <p>何もしない人から名人までの動きを機械にまねさせて、難しさを決めました。広告はありません。</p>
 </dialog>
 
-<script type="module" src="hanabi.js"></script>
+<script type="module" src="show.js"></script>
 <script type="module" src="page.js"></script>
 </body>
 </html>
