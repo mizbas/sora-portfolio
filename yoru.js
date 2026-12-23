@@ -563,7 +563,8 @@ function start() {
 
   // ---- 動き ----
   let W = 0, H = 0;
-  let sharp = Math.min(devicePixelRatio || 1, small ? 1.75 : 1.5);  // 重い端末では自動で下げる
+  const FINE = Math.min(devicePixelRatio || 1, small ? 1.75 : 1.5);
+  let sharp = Math.min(FINE, small ? 1.4 : 1);  // 軽めに始めて、余裕があれば上げ、重ければ下げる
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     renderer.setPixelRatio(sharp);
@@ -820,16 +821,19 @@ function start() {
 
   const read = () => sections.map(s => clamp(-s.getBoundingClientRect().top / (H || innerHeight), -1.2, 5));
   const at = [0, 0, 0, 0, 0];
-  let previous = 0, frame = 0, visible = true, drawn = 0, slow = 0, seen = [];
+  let previous = 0, frame = 0, visible = true, drawn = 0, slow = 0, quick = 0, lowered = false, prepared = false, seen = [];
+  const showLines = () => lines.forEach((list, k) => list.forEach(l => l.classList.toggle('on', at[k] >= +l.dataset.from && at[k] < +(l.dataset.to ?? 99))));
   function loop(ms) {
     const gap = ms - previous;
     const dt = clamp(gap / 1000, 0.001, 0.05);
     slow = clamp(slow + (gap > 45 ? 3 : gap > 24 ? 1 : -1), 0, 30);
-    if (slow === 30 && sharp > 0.8) { sharp = Math.max(0.8, sharp - (gap > 45 ? 0.5 : 0.25)); slow = 0; resize(); }
+    if (slow === 30 && sharp > 0.65) { sharp = Math.max(0.65, sharp - (gap > 45 ? 0.5 : 0.25)); slow = 0; lowered = true; resize(); }
+    quick = gap < 21 ? quick + 1 : 0;
+    if (quick === 90 && !lowered && sharp < FINE) { sharp = FINE; quick = 0; resize(); }
     previous = ms;
     read().forEach((v, k) => { at[k] += (v - at[k]) * (1 - Math.exp(-dt * 9)); });
     pose(at, ms / 1000, dt);
-    lines.forEach((list, k) => list.forEach(l => l.classList.toggle('on', at[k] >= +l.dataset.from && at[k] < +(l.dataset.to ?? 99))));
+    showLines();
     plan.forEach((a, k) => {
       if (k < 3 ? at[k] > 2.35 : at[4] > -0.4) seen[k] = true;
       a.classList.toggle('lit', !!seen[k]);
@@ -841,16 +845,24 @@ function start() {
   }
   const run = () => {
     cancelAnimationFrame(frame);
-    if (visible && !document.hidden) { previous = performance.now(); frame = requestAnimationFrame(loop); }
+    if (prepared && visible && !document.hidden) { previous = performance.now(); frame = requestAnimationFrame(loop); }
   };
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
   document.addEventListener('visibilitychange', run);
   resize();
   read().forEach((v, k) => { at[k] = v; });
-  // 途中で引っかからないよう、明かりの組み合わせを先に用意しておく
-  for (const [f, l] of [[true, false], [false, true], [true, true], [false, false]]) { fire.visible = f; lampLight.visible = l; renderer.compile(scene, camera); }
-  run();
+  showLines();
+  // 途中で引っかからないよう、明かりの組み合わせを先に用意する。そのあいだも文字は読める
+  const begin = () => { if (prepared) return; prepared = true; canvas.classList.add('ready'); run(); };
+  setTimeout(begin, 9000);
+  (async () => {
+    for (const [f, l] of [[true, false], [false, true], [true, true], [false, false]]) {
+      if (prepared) return;
+      fire.visible = f; lampLight.visible = l;
+      await renderer.compileAsync(scene, camera);
+    }
+  })().catch(console.error).then(begin);
 }
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('plain');

@@ -113,3 +113,6 @@ footer li a { display: inline-block; padding: 9px 0; }
   .stagename { right: 28px; }
   footer { grid-template-columns: 1fr; padding-block: 70px 90px; }
 }
+
+#house { opacity: 0; transition: opacity 1.2s; }
+#house.ready { opacity: 1; }
