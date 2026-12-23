@@ -4,187 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>そら｜暮らしの道具と、小さな遊び</title>
-<meta name="description" content="夫婦で同じ数字を見る「わが家の家計簿」と、そらが作っているアプリの紹介です。">
-<meta name="theme-color" content="#0d0e14">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="家計簿、医療費ノート、線香花火。家の中の困りごとと楽しみから作ったアプリを、夜の一軒の家で見て回れます。">
+<meta name="theme-color" content="#07080c">
+<link rel="stylesheet" href="yoru.css">
 </head>
 <body>
-
-<main>
-
-<div class="show">
-<div class="stage">
-
-<header class="hero">
-  <canvas id="hanabi" aria-hidden="true"></canvas>
-  <h1><span>暮らしの道具と、</span><span>小さな遊びを</span><span>作っています。</span></h1>
-  <p class="name">そら</p>
-  <nav aria-label="作品">
-    <a href="#kakeibo">わが家の家計簿</a>
-    <a href="#iryouhi">ほかの道具</a>
-    <a href="#senkou">遊び</a>
+<main class="walk" id="walk">
+  <div class="stage"><canvas id="house" aria-hidden="true"></canvas></div>
+  <nav class="plan" aria-label="家の見取り図">
+    <a href="#table" style="grid-area:2/1"><span>食卓</span></a>
+    <a href="#drawer" style="grid-area:1/1"><span>引き出し</span></a>
+    <a href="#bulb" style="grid-area:1/2"><span>電球</span></a>
+    <a href="#engawa" style="grid-area:2/2"><span>縁側</span></a>
   </nav>
-  <p class="hint">花火は指で揺れます。揺らしすぎると落ちます。</p>
-</header>
 
-<section class="kakeibo" id="kakeibo" data-step="0">
-  <div class="panels">
-    <div class="panel">
-      <h2><span>わが家の</span><span>家計簿</span></h2>
-      <p class="lead">レシートの品目ごとに記録して、夫婦のスマホとパソコンで同じ数字を見る。</p>
-      <p>自分たちがほしくて作り、今も夫婦で使っています。いちばん使ってほしいアプリです。</p>
+  <section class="room" id="table">
+    <div class="hold" style="--h:4.2"><div class="view">
+      <p class="sign">そら<span>暮らしの道具と、小さな遊びを作っています。</span></p>
+      <div class="line" data-from="-1" data-to="0.55">
+        <h1><span>夜の食卓に、</span><span>レシートが</span><span>たまっている。</span></h1>
+        <p class="hint">花火を動かすと、手元が見えます。</p>
+      </div>
+      <div class="line" data-from="0.8" data-to="2.15"><p class="big"><span>1枚ずつ</span><span>入れていくと、</span></p></div>
+      <div class="line" data-from="2.45">
+        <h2><span>あと、いくら</span><span>使えるかが</span><span>分かる。</span></h2>
+        <p>わが家の家計簿。夫婦のスマホとパソコンで、同じ数字を見られます。</p>
+        <p class="actions">
+          <a class="main" href="https://apps.apple.com/jp/app/id6843184298" target="_blank" rel="noopener">App Storeで見る</a>
+          <a href="https://mizbas.github.io/sora-tools/kakeibo-demo.html" target="_blank" rel="noopener">ブラウザで試す</a>
+        </p>
+      </div>
+    </div></div>
+    <div class="sheets">
+      <h3 class="head"><span>作りながら、</span><span>決めたこと。</span></h3>
+  <article class="sheet blank">
+    <div class="slip" aria-hidden="true">
+      <p><span>お米 5kg</span><span>2,682</span></p>
+      <p><span>豚こま</span><span>519</span></p>
+      <p class="smudge"><span>鶏むね肉</span><span></span></p>
+      <p><span>卵 10個</span><span>204</span></p>
     </div>
-    <div class="panel">
-      <h3><span>あと、</span><span>いくら</span><span>使えるか</span></h3>
-      <p class="lead">今月の残り日数と、1日あたりに使える金額をホームに出します。</p>
-    </div>
-    <div class="panel">
-      <h3><span>何が</span><span>多かった</span><span>のか</span></h3>
-      <p class="lead">食費の中身まで、品目と店ごとに分かります。</p>
-    </div>
-    <div class="panel">
-      <h3><span>どの店が</span><span>安いか</span></h3>
-      <p class="lead">レシートを入れていくだけで、底値帳がたまります。</p>
-    </div>
-  </div>
-  <p class="actions">
-    <a class="main" href="https://apps.apple.com/jp/app/id6843184298" target="_blank" rel="noopener">App Storeで見る</a>
-    <a href="https://mizbas.github.io/sora-tools/kakeibo-demo.html" target="_blank" rel="noopener">ブラウザで試す</a>
-    <button type="button" data-open="d-kakeibo">くわしく</button>
-  </p>
-  <div class="deck">
-    <img src="img/kakeibo-home.jpg" width="585" height="996" alt="今月の支出と、1日あたりに使える金額を出すホーム画面">
-    <img src="img/kakeibo-food.jpg" width="585" height="996" alt="食費の内訳を品目と店ごとに見る画面">
-    <img src="img/kakeibo-sokone.jpg" width="585" height="996" alt="どの店がいちばん安いかを見る底値帳の画面">
-  </div>
-</section>
-
-</div>
-</div>
-
-<section class="iryouhi" id="iryouhi">
-  <div class="phones">
-    <img src="img/iryouhi-3.jpg" width="611" height="1300" alt="国税庁のフォームに書き出す内容を確認する画面" loading="lazy">
-    <img src="img/iryouhi-2.jpg" width="611" height="1300" alt="1年分の医療費と、控除の対象になる見込み額を出す画面" loading="lazy">
-  </div>
-  <div class="words">
-    <h2><span>医療費</span><span>ノート</span></h2>
-    <p class="lead">病院で払ったら記録。確定申告の時期に、国税庁の集計フォームをそのまま書き出します。</p>
-    <p class="state">iPhoneアプリ、App Storeに申請中</p>
-    <p class="actions"><button type="button" data-open="d-iryouhi">作った理由と中身</button></p>
-  </div>
-</section>
-
-<section class="kataban" id="kataban">
-  <div class="words">
-    <h2><span>あれなんだっけ</span><span>ノート</span></h2>
-    <p class="lead">電球やカーテンを買いに行く直前に、何を確認すればいいかが分かるアプリです。</p>
-    <p class="state">iPhoneアプリ、提出準備中</p>
-    <p class="actions"><button type="button" data-open="d-kataban">作った理由と中身</button></p>
-  </div>
-  <div class="plate">
-    <i></i><i></i><i></i><i></i>
-    <fieldset>
-      <legend>何を買い替えますか</legend>
-      <label><input type="radio" name="item" value="light" checked>照明</label>
-      <label><input type="radio" name="item" value="curtain">カーテン</label>
-    </fieldset>
-    <dl data-item="light">
-      <div class="big"><dt>口金</dt><dd>E26</dd></div>
-      <div><dt>明るさ</dt><dd>パッケージの「◯畳用」かルーメン</dd></div>
-      <div><dt>カバーの外し方</dt><dd>外した状態を撮っておくと次が楽</dd></div>
-    </dl>
-    <dl data-item="curtain" hidden>
-      <div class="big"><dt>フック</dt><dd>Aフック</dd></div>
-      <div><dt>丈</dt><dd>レールのランナーの下端から測る</dd></div>
-      <div><dt>レールの長さ</dt><dd>端から端まで。買う幅はこれより少し広く取る</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="tools" id="tools">
-  <div>
-    <h2><span>そらの</span><span>ツール箱</span></h2>
-    <p class="lead">お金と手続きの「結局いくら？」を、スマホで計算できるページを集めました。登録なしで使えます。</p>
-  </div>
-  <ul>
-    <li><a href="https://mizbas.github.io/sora-tools/furusato-kantan.html" target="_blank" rel="noopener">ふるさと納税の上限</a></li>
-    <li><a href="https://mizbas.github.io/sora-tools/iryohi-kantan.html" target="_blank" rel="noopener">医療費控除でいくら戻るか</a></li>
-    <li><a href="https://mizbas.github.io/sora-tools/haigusha-kantan.html" target="_blank" rel="noopener">配偶者控除はいくらか</a></li>
-    <li><a href="https://mizbas.github.io/sora-tools/kakutei-hantei.html" target="_blank" rel="noopener">確定申告がいるかどうか</a></li>
-    <li><a href="https://mizbas.github.io/sora-tools/kondate-demo.html" target="_blank" rel="noopener">1週間の献立と買い物リスト</a></li>
-  </ul>
-</section>
-
-<section class="senkou" id="senkou">
-  <img class="play" src="img/senkou-01.jpg" width="598" height="1300" alt="暗い縁側で線香花火が燃えている、遊んでいる途中の画面" loading="lazy">
-  <div class="words">
-    <h2>線香花火</h2>
     <div>
-      <p class="lead">火の玉が落ちないように、指で支えるゲームです。</p>
-      <p>風は日付で決まります。同じ日なら、誰が遊んでも同じ一本です。</p>
-      <p class="state">iPhoneアプリ、公開準備中</p>
-      <p class="actions"><button type="button" data-open="d-senkou">遊び方と作り</button></p>
+      <h3>読めなかった金額は、空欄のままにする。</h3>
+      <p>レシートがかすれていて読めないことがあります。それらしい数字で埋めることはしません。家計簿の数字が信用できなくなるからです。空いたところは、自分で入れてもらいます。</p>
     </div>
-  </div>
-  <img class="result" src="img/senkou-04.jpg" width="598" height="1300" alt="燃えていた秒数が短冊に書かれた結果画面" loading="lazy">
-</section>
+  </article>
+  <article class="sheet hide">
+    <div class="versions" aria-hidden="true">
+      <p><span>最初の版</span><s>レシートを撮る</s></p>
+      <p><span>今の版</span><b>レシートを撮る</b></p>
+    </div>
+    <div>
+      <h3>レシートの撮影は、最初の版では隠した。</h3>
+      <p>撮れば品目が入る機能は、最初の版の前にできていました。でも実物のレシートで試すと、住所や支払い方法まで品目になってしまう。だから最初の版では隠しました。今は使えますが、まだ読み間違いもあります。</p>
+    </div>
+  </article>
+  <article class="sheet pie">
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      <g fill="none" stroke-width="22">
+        <circle cx="60" cy="60" r="40" stroke="#2f6fd0" stroke-dasharray="103 251.3" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="40" stroke="#e08a3a" stroke-dasharray="66 251.3" stroke-dashoffset="-105" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="40" stroke="#2b9a84" stroke-dasharray="44 251.3" stroke-dashoffset="-173" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="40" stroke="#b85c7a" stroke-dasharray="30 251.3" stroke-dashoffset="-219" transform="rotate(-90 60 60)"/>
+      </g>
+      <g font-size="13" fill="#2b2723"><circle cx="138" cy="24" r="5" fill="#2f6fd0"/><text x="150" y="29">食費</text><circle cx="138" cy="48" r="5" fill="#e08a3a"/><text x="150" y="53">日用品</text><circle cx="138" cy="72" r="5" fill="#2b9a84"/><text x="150" y="77">交通費</text><circle cx="138" cy="96" r="5" fill="#b85c7a"/><text x="150" y="101">そのほか</text></g>
+    </svg>
+    <div>
+      <h3>円グラフの中の文字は、やめた。</h3>
+      <p>扇の中に名前を入れ、％だけにし、地の色を濃くし、と何度か直しました。最後は中の文字をなくして、名前と金額を下に並べました。</p>
+    </div>
+  </article>
+    </div>
+  </section>
 
+  <section class="room" id="drawer">
+    <div class="hold" style="--h:4.2"><div class="view">
+      <div class="line" data-from="-0.12" data-to="0.75"><h2><span>引き出しに、</span><span>1年分の</span><span>領収書。</span></h2></div>
+      <div class="line" data-from="0.95" data-to="2.15"><p class="big"><span>だれが、</span><span>どこに、</span><span>いくら。</span></p></div>
+      <div class="line" data-from="2.45">
+        <h2><span>国税庁の</span><span>集計フォームに</span><span>まとまる。</span></h2>
+        <p>医療費ノート。払ったときに記録しておくと、確定申告の時期にExcelで書き出せます。</p>
+        <p class="state">iPhoneアプリ、App Storeに申請中。国税庁とは関係のない個人のアプリです。</p>
+      </div>
+    </div></div>
+    <div class="sheets">
+      <article class="sheet">
+        <div class="slip" aria-hidden="true"><p><span>記録</span><span>無料</span></p><p><span>集計</span><span>無料</span></p><p class="pay"><span>書き出し</span><span>480円</span></p></div>
+        <div>
+          <h3>使うのは年に1回。だから、買い切り。</h3>
+          <p>毎月払う形は、年に1回しか使わないアプリに合いません。記録の件数に上限をつける案もやめました。途中で記録を止められたら困るからです。</p>
+        </div>
+      </article>
+      <article class="sheet">
+        <table aria-hidden="true"><tbody><tr><td></td><td></td><td></td></tr><tr><td>花子</td><td>歯科</td><td>70,000</td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
+        <div>
+          <h3>国税庁のファイルを、作り直さない。</h3>
+          <p>似た表を新しく作るのはやめて、配られているExcelの空いたセルに値だけを入れます。書式も入力の決まりも、元のまま残ります。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="room" id="bulb">
+    <div class="hold" style="--h:4.2"><div class="view">
+      <div class="line" data-from="-0.12" data-to="0.6"><h2><span>電球が、</span><span>切れた。</span></h2></div>
+      <div class="line" data-from="0.85" data-to="2.1"><p class="big"><span>口金、</span><span>なんだっけ。</span></p></div>
+      <div class="line" data-from="2.45">
+        <h2><span>次からは、</span><span>開くだけ。</span></h2>
+        <p>あれなんだっけノート。買いに行く直前に、何を確認すればいいかが順に出ます。答えはそのまま記録に残ります。</p>
+        <p class="state">iPhoneアプリ、提出準備中。</p>
+      </div>
+    </div></div>
+    <div class="sheets">
+      <article class="sheet">
+        <div class="versions" aria-hidden="true"><p><s>まず登録してください</s></p><p><b>これから買うものを調べる</b></p></div>
+        <div>
+          <h3>「まず登録してください」とは言わない。</h3>
+          <p>型番に困るのは数年後です。今日登録する理由がありません。だから、買いに行く直前に開くアプリにしました。</p>
+        </div>
+      </article>
+      <article class="sheet">
+        <div class="slip" aria-hidden="true"><p><span>口金</span><span>E26</span></p><p><span>明るさ</span><span>60形</span></p><p class="gone"><span>購入店</span></p><p class="gone"><span>保証期限</span></p></div>
+        <div>
+          <h3>購入店と保証期限の欄は、作らなかった。</h3>
+          <p>欄がたくさん並ぶと、1件も埋まらないまま終わります。買うときに要ることだけを残しました。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="room" id="engawa">
+    <div class="hold" style="--h:2.3"><div class="view">
+      <div class="line" data-from="-0.12">
+        <h2><span>縁側で、</span><span>もう1本。</span></h2>
+        <p>線香花火。火の玉が落ちないように支えるゲームです。風は日付で決まり、その日はだれが遊んでも同じ1本になります。</p>
+        <p class="actions"><button type="button" class="main" id="light">火をつける</button></p>
+        <p class="result" id="result" role="status"></p>
+        <p class="state">iPhoneアプリ、公開準備中。</p>
+      </div>
+    </div></div>
+    <div class="sheets">
+      <article class="sheet">
+        <dl class="bars">
+          <div style="--v:1.8"><dt>あわてて大きく動かす</dt><dd>1.8秒</dd></div>
+          <div style="--v:16.2"><dt>何もしない</dt><dd>16.2秒</dd></div>
+          <div style="--v:37.1"><dt>上手い</dt><dd>37.1秒</dd></div>
+          <div style="--v:51.2"><dt>名人</dt><dd>51.2秒</dd></div>
+        </dl>
+        <div>
+          <h3>難しさは、機械に遊ばせて決めた。</h3>
+          <p>何もしない人から名人までの指の動きをまねさせて、10日ぶんの風で何秒もつかを測りました。あわてるより、じっとしているほうが長くもちます。</p>
+        </div>
+      </article>
+      <article class="sheet">
+        <div class="versions" aria-hidden="true"><p><s>広告を見て、もう1本</s></p><p><b>1日3本</b></p></div>
+        <div>
+          <h3>「広告を見ると、もう1本」をやめた。</h3>
+          <p>一度は作りました。最初に公開する版では広告を外し、1日3本までにしています。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="room" id="whole">
+    <div class="hold" style="--h:2"><div class="view">
+      <div class="line" data-from="-0.05"><h2><span>家で困ったことを、</span><span>ひとつずつ道具に。</span></h2></div>
+    </div></div>
+  </section>
 </main>
 
 <footer>
-  <h2>そら</h2>
-  <p>夫婦2人で暮らしています。家で困ったことを道具にして、思いついた遊びをゲームにしています。</p>
-  <p class="links">
-    <a href="https://note.com/tmsora8496" target="_blank" rel="noopener">note</a>
-    <a href="https://mizbas.github.io/sora-tools/" target="_blank" rel="noopener">そらのツール箱</a>
-  </p>
+  <div>
+    <h2>そら</h2>
+    <p>夫婦2人で暮らしています。家で困ったことを道具にして、思いついた遊びをゲームにしています。</p>
+    <p class="actions"><a href="https://note.com/tmsora8496" target="_blank" rel="noopener">note</a> <a href="#table">もう一度、食卓から</a></p>
+  </div>
+  <div>
+    <h3><a href="https://mizbas.github.io/sora-tools/" target="_blank" rel="noopener">そらのツール箱</a></h3>
+    <p>お金と手続きの「結局いくら？」を、登録なしで計算できます。</p>
+    <ul>
+      <li><a href="https://mizbas.github.io/sora-tools/furusato-kantan.html" target="_blank" rel="noopener">ふるさと納税の上限</a></li>
+      <li><a href="https://mizbas.github.io/sora-tools/iryohi-kantan.html" target="_blank" rel="noopener">医療費控除でいくら戻るか</a></li>
+      <li><a href="https://mizbas.github.io/sora-tools/haigusha-kantan.html" target="_blank" rel="noopener">配偶者控除はいくらか</a></li>
+      <li><a href="https://mizbas.github.io/sora-tools/kakutei-hantei.html" target="_blank" rel="noopener">確定申告がいるかどうか</a></li>
+      <li><a href="https://mizbas.github.io/sora-tools/kondate-demo.html" target="_blank" rel="noopener">1週間の献立と買い物リスト</a></li>
+    </ul>
+  </div>
 </footer>
 
-<dialog id="d-kakeibo" aria-labelledby="t-kakeibo">
-  <h2 id="t-kakeibo">わが家の家計簿</h2>
-  <h3>困っていたこと</h3>
-  <p>「食費が多い」と分かっても、何が多かったのかまでは分からない。夫婦それぞれが買い物をするので、2人で同じ数字を見る必要もありました。</p>
-  <h3>どうしたか</h3>
-  <p>支払いごとではなく、レシートの品目ごとに記録します。入力していくと、どの店がいちばん安いかの底値帳もたまります。</p>
-  <p>データは自分の端末と、自分たちのGoogleドライブの中だけに置きます。銀行やカードのパスワードは預かりません。</p>
-  <h3>使うには</h3>
-  <p>iPhone版は、レシート100件まで無料で使えます。家族の招待は、購入すると使えるようになります。ブラウザで使うWeb版は1,000円の買い切りで、無料のお試し版があります。</p>
-  <p><a href="https://mizbas.github.io/sora-tools/wagaya-kakeibo.html" target="_blank" rel="noopener">家計簿の紹介ページ</a></p>
-</dialog>
-
-<dialog id="d-iryouhi" aria-labelledby="t-iryouhi">
-  <h2 id="t-iryouhi">医療費ノート</h2>
-  <h3>困っていたこと</h3>
-  <p>医療費控除を受けるには、1年分の領収書を整理して、誰がどこにいくら払ったかをまとめ直すことになります。</p>
-  <h3>どうしたか</h3>
-  <p>払ったときに1件ずつ記録しておくと、年末に国税庁の「医療費集計フォーム」のExcelができあがります。家族の分も、通院の交通費も一緒にまとめます。</p>
-  <img src="img/iryouhi-3.jpg" width="611" height="1300" alt="書き出す内容を確認する画面" loading="lazy">
-  <h3>作り</h3>
-  <p>国税庁が配布しているファイルのセルだけを書き換えるので、書式や入力規則が元のまま残ります。記録はiPhoneと本人のiCloudにだけ保存されます。</p>
-</dialog>
-
-<dialog id="d-kataban" aria-labelledby="t-kataban">
-  <h2 id="t-kataban">あれなんだっけノート</h2>
-  <h3>困っていたこと</h3>
-  <p>電球、カーテン、水栓、便座。買い替えのたびに型番や寸法を調べ直していました。一度確認すれば済むのに、次に必要になるのは数年後です。</p>
-  <h3>どうしたか</h3>
-  <p>買いに行く直前に開くアプリにしました。確認することが順に出て、答えた内容がそのまま台帳に残ります。次からは開くだけで済みます。</p>
-  <h3>作り</h3>
-  <p>ラベルの写真から型番を読み取ります。読み取りはiPhoneの中で行い、iCloud以外とは通信しません。</p>
-</dialog>
-
-<dialog id="d-senkou" aria-labelledby="t-senkou">
-  <h2 id="t-senkou">線香花火</h2>
-  <h3>遊び方</h3>
-  <p>風が来たら、指をほんの少し逆へずらして揺れを打ち消します。大きく動かすと、かえって揺れて落ちます。燃えていた秒数が記録です。</p>
-  <p>火は牡丹、松葉、柳、散り菊と移っていきます。風の吹かない「ながめる」と、1台を2人で持つ「ふたりで」もあります。</p>
-  <h3>作り</h3>
-  <p>火の玉は、こよりから下がった振り子として計算しています。風が来る0.6〜1秒前に火花が風下へ流れるので、よく見ていると先に動けます。</p>
-  <p>何もしない人から名人までの動きを機械にまねさせて、難しさを決めました。広告はありません。</p>
-</dialog>
-
-<script type="module" src="show.js"></script>
-<script type="module" src="page.js"></script>
+<div class="play" id="play" hidden>
+  <p class="stagename" id="stagename"></p>
+  <p class="seconds"><span id="seconds">0.0</span>秒</p>
+  <p class="guide" id="guide"></p>
+  <button type="button" id="quit">やめる</button>
+</div>
+<script type="module" src="yoru.js"></script>
 </body>
 </html>

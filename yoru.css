@@ -1,0 +1,115 @@
+:root {
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --side: clamp(22px, 6vw, 96px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #07080c; color: #f3e8d3; font: 400 17px/1.9 var(--gothic); line-break: strict; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.walk { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
+#house { width: 100%; height: 100%; display: block; }
+.room { position: relative; pointer-events: none; }
+.room a, .room button, .sheet { pointer-events: auto; }
+.hold { height: calc(var(--h) * 100vh); height: calc(var(--h) * 100svh); }
+.view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sign { position: absolute; left: var(--side); top: 28px; font: 500 22px/1.4 var(--mincho); letter-spacing: .1em; display: flex; align-items: baseline; gap: 18px; }
+.sign span { font: 400 15px/1.5 var(--gothic); letter-spacing: 0; }
+.line { position: absolute; left: var(--side); top: 15%; max-width: 47%; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+.line.on { opacity: 1; visibility: visible; transition: opacity .7s .1s; }
+.line h1, .line h2, .big, .head { font: 500 clamp(40px, 6.2vw, 98px)/1.24 var(--mincho); text-shadow: 0 2px 30px rgba(0, 0, 0, .65); }
+.line span, .head span { display: block; }
+.line p { margin-top: 20px; max-width: 25em; text-shadow: 0 1px 14px rgba(0, 0, 0, .9); }
+.line .big { margin: 0; max-width: none; text-shadow: 0 2px 30px rgba(0, 0, 0, .65); }
+.line .hint, .line .state { font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.actions a, .actions button { min-height: 48px; display: inline-flex; align-items: center; }
+.main:not(main) { padding: 0 26px; border: 0; background: #fff4dd; color: #2a1a08; text-decoration: none; font: 600 17px/1.4 var(--gothic); border-radius: 6px; text-shadow: none; cursor: pointer; }
+.result:empty { display: none; }
+.line .result { font: 500 26px/1.5 var(--mincho); }
+#whole .line { top: 8%; max-width: calc(100% - var(--side) * 2); }
+
+/* 見取り図。見終わった部屋に明かりがつく */
+.plan { position: fixed; z-index: 4; right: 26px; top: 20px; display: grid; grid-template-columns: 74px 74px; gap: 3px; padding-top: 24px; }
+.plan::before { content: ""; position: absolute; left: -8px; right: -8px; top: 0; height: 20px; background: #3b414e; clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.plan a { height: 34px; display: grid; place-items: center; background: #1b1f29; color: #cdd2dd; font-size: 13px; line-height: 1; text-decoration: none; }
+.plan a.lit { background: #f3bd6c; color: #2c1a05; }
+.plan a[aria-current] { outline: 2px solid #fff; outline-offset: -2px; }
+
+.sheets { padding: 12vh var(--side) 75vh; }
+.head { margin-bottom: 40px; }
+.sheet {
+  width: min(900px, 100%); margin-top: 80px; padding: 54px 58px; display: grid; grid-template-columns: 250px 1fr; gap: 54px; align-items: center;
+  background: #f7f1e4; color: #2b2723; box-shadow: 0 22px 40px rgba(12, 5, 0, .5);
+}
+.sheet:nth-of-type(1) { transform: rotate(-1.1deg); }
+.sheet:nth-of-type(2) { margin-left: auto; margin-top: 40px; transform: rotate(.9deg); }
+.sheet:nth-of-type(3) { margin-left: 5%; margin-top: 46px; transform: rotate(-.6deg); }
+.sheet h3 { text-wrap: balance; word-break: auto-phrase; font: 600 clamp(23px, 2.5vw, 32px)/1.5 var(--mincho); }
+.sheet h3 + p { margin-top: 14px; }
+.slip { background: #fff; padding: 24px 20px; line-height: 2.2; font-size: 16px; box-shadow: 0 3px 10px rgba(60, 40, 10, .22); }
+.slip p { display: flex; justify-content: space-between; align-items: center; }
+.slip .smudge span:last-child { width: 64px; height: 28px; border: 2px solid #c4532f; }
+.versions p { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.versions p + p { margin-top: 22px; }
+.versions s, .versions b { font-size: 17px; font-weight: 600; padding: 9px 16px; border-radius: 6px; text-align: center; }
+.versions s { border: 2px dashed #a89d8b; color: #7d7364; }
+.versions b { background: #2a63b8; color: #fff; }
+
+.sheet table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+.sheet td { border: 1px solid #b9b2a4; height: 38px; padding: 0 8px; }
+.sheet tr:nth-child(2) td { background: #dcefe9; }
+.slip .pay { border-top: 1px solid #a89d8b; font-weight: 600; }
+.slip .gone { text-decoration: line-through; color: #837868; }
+.versions p:first-child:has(s) + p { margin-top: 16px; }
+.bars { margin: 0; font-size: 14px; line-height: 1.5; }
+.bars div + div { margin-top: 12px; }
+.bars dd { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.bars dd::before { content: ""; height: 12px; width: calc(var(--v) / 51.2 * 68%); background: #c9541f; }
+
+footer { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 90px var(--side) 110px; background: #0c0e13; }
+footer h2, footer h3 { font: 500 34px/1.4 var(--mincho); }
+footer p { margin-top: 14px; max-width: 28em; }
+footer ul { list-style: none; margin: 18px 0 0; padding: 0; }
+footer li a { display: inline-block; padding: 9px 0; }
+
+/* 線香花火で遊んでいるとき */
+.play { position: fixed; inset: 0; z-index: 6; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: none; }
+.play[hidden] { display: none; }
+.play p { position: absolute; margin: 0; }
+.seconds { left: 0; right: 0; top: 7%; text-align: center; font: 500 22px/1 var(--mincho); }
+.seconds span { font-size: 64px; font-variant-numeric: tabular-nums; }
+.stagename { right: 12%; top: 24%; writing-mode: vertical-rl; font: 500 28px/1 var(--mincho); letter-spacing: .3em; }
+.guide { left: 24px; right: 24px; bottom: 96px; text-align: center; text-shadow: 0 1px 10px #000; }
+.play button { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); min-height: 48px; padding: 0 26px; border: 1px solid #cbbfa9; background: rgba(7, 8, 12, .7); color: inherit; font: inherit; border-radius: 6px; cursor: pointer; }
+.playing .line, .playing .plan { opacity: 0; visibility: hidden; }
+
+/* 立体で見せられないとき */
+.plain .stage, .plain .plan, .plain .hint, .plain #light { display: none; }
+.plain .hold, .plain .view { height: auto; position: static; }
+.plain .view { padding: 80px var(--side) 0; }
+.plain .sign { position: static; margin-bottom: 50px; }
+.plain .line { position: static; opacity: 1; visibility: visible; max-width: none; margin-bottom: 50px; }
+.plain .sheets { padding: 20px var(--side) 80px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .sign { top: 18px; font-size: 20px; }
+  .sign span { display: none; }
+  .line { top: 9%; max-width: calc(100% - var(--side) * 2); }
+  .line h1, .line h2, .big, .head { font-size: clamp(33px, 10vw, 54px); }
+  #whole .line h2 { font-size: min(8.6vw, 54px); }
+  .line p { margin-top: 12px; line-height: 1.7; }
+  .plan { right: 14px; top: 12px; grid-template-columns: 34px 34px; padding-top: 14px; gap: 2px; }
+  .plan::before { height: 12px; left: -4px; right: -4px; }
+  .plan a { height: 26px; font-size: 0; }
+  .sheets { padding-bottom: 65vh; }
+  .sheet, .sheet:nth-of-type(n) { grid-template-columns: 1fr; gap: 28px; padding: 34px 26px; margin-left: 0; }
+  .sheet svg, .slip, .versions, .bars, .sheet table { max-width: 260px; }
+  .stagename { right: 28px; }
+  footer { grid-template-columns: 1fr; padding-block: 70px 90px; }
+}
